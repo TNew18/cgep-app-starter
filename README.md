@@ -97,6 +97,6 @@ The offline Terraform and policy checks do not need AWS credentials. AWS credent
      --key "$PREFIX/evidence.tar.gz" --version-id "$ARCHIVE_VERSION"
    ```
 
-   Repeat for the checksum, signature bundle, and receipt versions. The vault is private and requires authorized AWS access. The OSCAL component links each implementation statement to exact, version-pinned archive, checksum, and signature-bundle URLs from trusted-main run #56 on merged commit `4126cd894701d96e108eb28093cc54fe06c22abb`. Trestle validates OSCAL structure but does not retrieve or verify those linked objects; use the commands above. For grading, review the newest successful trusted-main run.
+   Repeat for the checksum, signature bundle, and receipt versions. The vault is private and requires authorized AWS access. The OSCAL component links each implementation statement to exact, version-pinned archive, checksum, and signature-bundle URLs from trusted-main run #62 on merged commit `34d5f637b08f1910942aac86e10ccd6322092ace`. Trestle validates OSCAL structure but does not retrieve or verify those linked objects; use the commands above. For grading, review the newest successful trusted-main run.
 
 Never upload Terraform state, raw plans, credentials, request bodies, or patient data.
