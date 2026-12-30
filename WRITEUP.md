@@ -95,6 +95,8 @@ The OSCAL component and profile trace selected HIPAA controls to the project-mai
 
 The live configuration and evidence pipeline have been checked, but I haven't tested recovering a KMS key or restoring an earlier upload version, and I haven't sent a deliberate non-TLS request to test the bucket's deny rule. The API is still public and unauthenticated (`authorization_type = "NONE"`); HTTPS protects traffic in transit but doesn't identify or authorize callers. GAP-06 and GAP-08 are open. CloudTrail management events don't record every patient-data read or write, and the CloudTrail bucket has no lifecycle/retention policy in this change. These safeguards don't make the repository or Acme Health HIPAA compliant.
 
+The PR gate now runs TFLint, Checkov, Semgrep, and Gitleaks, and retains their reports as a separate Actions artifact. Checkov currently reports 27 reviewed findings; `.checkov-baseline.json` records each exact check/resource pair and why it remains open. The baseline does not remediate those findings: public API authentication, database point-in-time recovery, monitoring and alerting, cross-region recovery, and several logging/retention controls remain gaps. New Checkov findings outside that reviewed baseline fail the PR gate.
+
 ## What I would do with another sprint
 
 If I had another sprint, I'd start with **GAP-08**, then take on **GAP-06**. The API is public and doesn't authenticate callers, so I think logging and abuse controls are the more urgent next step. Concurrency limits, tracing, and failure handling would follow to make the workload easier to operate and troubleshoot.

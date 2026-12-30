@@ -2,6 +2,50 @@
 
 This derivative preserves the starter patient-intake workload and adds a HIPAA Security Rule-mapped Terraform baseline, six tested Rego policies, a GitHub Actions evidence pipeline, and an OSCAL component. See [WRITEUP.md](WRITEUP.md) for design choices, control coverage, trade-offs, and remaining gaps.
 
+## Local prerequisites
+
+- Terraform `1.17.3` (the version in `.terraform-version`), OPA, Conftest `0.71.1`, AWS CLI v2, and Cosign `2.4.3`.
+- For local scanning, install TFLint and Gitleaks with Homebrew: `brew install tflint gitleaks`. CI pins TFLint `0.66.0` and Gitleaks `8.30.1`.
+- Checkov `3.4.20` and Semgrep `1.190.0` require Python 3.12. To keep the Python packages isolated, bootstrap `uv` in a virtual environment and create a separate scanner environment:
+
+  ```bash
+  python3 -m venv "$HOME/.venvs/cge-rubric-bootstrap"
+  "$HOME/.venvs/cge-rubric-bootstrap/bin/python" -m pip install uv
+  "$HOME/.venvs/cge-rubric-bootstrap/bin/uv" python install 3.12
+  "$HOME/.venvs/cge-rubric-bootstrap/bin/uv" venv \
+    --python 3.12 "$HOME/.venvs/cge-rubric-scanners-312"
+  "$HOME/.venvs/cge-rubric-bootstrap/bin/uv" pip install \
+    --python "$HOME/.venvs/cge-rubric-scanners-312/bin/python" \
+    --only-binary cryptography 'cryptography<50' -r security-scan-requirements.txt
+  ```
+
+- On Intel macOS, Semgrep `1.190.0` has no native runtime. Run the Semgrep check in the Ubuntu PR workflow on that platform; the other local scanners can run normally.
+- The scanner suite uses the same pinned versions in the PR workflow. Its Checkov report retains all current findings; `.checkov-baseline.json` records reviewed check/resource pairs and rationales, and the gate fails on any new unreviewed finding. Sanitized reports are uploaded as a separate 30-day Actions artifact.
+- The local Gitleaks directory scan includes uncommitted files; CI additionally scans the full Git history.
+
+Run local scanner checks from the repository root:
+
+```bash
+source "$HOME/.venvs/cge-rubric-scanners-312/bin/activate"
+tflint --chdir=terraform
+mkdir -p /tmp/cgep-checkov
+checkov -d terraform --framework terraform --soft-fail --quiet --compact \
+  --output json --output-file-path /tmp/cgep-checkov
+python3 scripts/checkov-baseline.py \
+  /tmp/cgep-checkov/results_json.json .checkov-baseline.json
+gitleaks dir . --redact
+```
+
+On Linux or Apple Silicon macOS, run Semgrep locally with:
+
+```bash
+semgrep scan --config p/ci --metrics off --error .
+```
+
+Intel macOS should use the PR workflow for Semgrep because version `1.190.0` has no native runtime for that platform.
+
+The offline Terraform and policy checks do not need AWS credentials. AWS credentials are required only for live deploy, audit, and evidence-download commands.
+
 ## Grader verification
 
 1. **Terraform:** Run `terraform -chdir=terraform fmt -check -recursive`. The successful trusted-main workflow's Plan step also runs `init`, `validate`, and a full plan with GitHub OIDC credentials.
