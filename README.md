@@ -53,6 +53,6 @@ This derivative preserves the starter patient-intake workload and adds a HIPAA S
      --key "$PREFIX/evidence.tar.gz" --version-id "$ARCHIVE_VERSION"
    ```
 
-   Repeat for the checksum, signature bundle, and receipt versions. The vault is private and requires authorized AWS access. The OSCAL component links each implementation statement to exact, version-pinned archive, checksum, and signature-bundle URLs from run #53. That run predates the current policy-metadata and OSCAL traceability edits, so it is evidence of the deployed configuration and tests captured then, not the current source revision. Trestle validates OSCAL structure but does not retrieve or verify those linked objects; use the commands above. For grading, review the newest successful trusted-main run after these changes are merged.
+   Repeat for the checksum, signature bundle, and receipt versions. The vault is private and requires authorized AWS access. The OSCAL component links each implementation statement to exact, version-pinned archive, checksum, and signature-bundle URLs from trusted-main run #56 on merged commit `4126cd894701d96e108eb28093cc54fe06c22abb`. Trestle validates OSCAL structure but does not retrieve or verify those linked objects; use the commands above. For grading, review the newest successful trusted-main run.
 
 Never upload Terraform state, raw plans, credentials, request bodies, or patient data.
