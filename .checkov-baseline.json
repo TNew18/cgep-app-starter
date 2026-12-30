@@ -1,0 +1,140 @@
+{
+  "checkov_version": "3.4.20",
+  "findings": [
+    {
+      "check_id": "CKV_AWS_394",
+      "resource": "aws_availability_zones.available",
+      "rationale": "The starter selects two available zones dynamically; explicit zone pinning remains a reviewed follow-up."
+    },
+    {
+      "check_id": "CKV_AWS_272",
+      "resource": "aws_lambda_function.intake",
+      "rationale": "The Lambda package is built directly from the starter source; an AWS Signer deployment workflow is not implemented."
+    },
+    {
+      "check_id": "CKV_AWS_252",
+      "resource": "aws_cloudtrail.audit",
+      "rationale": "Alert routing was explicitly deferred; CloudTrail continues to deliver management events to its protected S3 bucket."
+    },
+    {
+      "check_id": "CKV_AWS_116",
+      "resource": "aws_lambda_function.intake",
+      "rationale": "API Gateway invokes this Lambda synchronously; an asynchronous Lambda DLQ would not capture synchronous API failures."
+    },
+    {
+      "check_id": "CKV_AWS_115",
+      "resource": "aws_lambda_function.intake",
+      "rationale": "Reserved concurrency is part of deferred GAP-06 work and needs workload capacity testing."
+    },
+    {
+      "check_id": "CKV_AWS_144",
+      "resource": "aws_s3_bucket.cloudtrail",
+      "rationale": "Cross-region replication and a second-region recovery design are deferred; this project intentionally uses one AWS Region."
+    },
+    {
+      "check_id": "CKV_AWS_144",
+      "resource": "aws_s3_bucket.evidence",
+      "rationale": "Cross-region replication and a second-region recovery design are deferred; this project intentionally uses one AWS Region."
+    },
+    {
+      "check_id": "CKV_AWS_144",
+      "resource": "aws_s3_bucket.uploads",
+      "rationale": "Cross-region replication and a second-region recovery design are deferred; this project intentionally uses one AWS Region."
+    },
+    {
+      "check_id": "CKV_AWS_28",
+      "resource": "aws_dynamodb_table.intake",
+      "rationale": "DynamoDB point-in-time recovery is not enabled; database recovery remains an acknowledged residual risk."
+    },
+    {
+      "check_id": "CKV_AWS_309",
+      "resource": "aws_apigatewayv2_route.intake",
+      "rationale": "The starter API remains public and unauthenticated under deferred GAP-08; adding authentication requires a separate workload design."
+    },
+    {
+      "check_id": "CKV2_AWS_61",
+      "resource": "aws_s3_bucket.cloudtrail",
+      "rationale": "CloudTrail log lifecycle and retention policy are not configured; avoid automatic deletion until audit retention is decided."
+    },
+    {
+      "check_id": "CKV2_AWS_61",
+      "resource": "aws_s3_bucket.evidence",
+      "rationale": "The evidence vault uses Object Lock; a lifecycle policy is deferred until retention and archival requirements are reviewed."
+    },
+    {
+      "check_id": "CKV2_AWS_61",
+      "resource": "aws_s3_bucket.uploads",
+      "rationale": "Application upload lifecycle and deletion requirements are not defined; automatic expiration is deferred."
+    },
+    {
+      "check_id": "CKV2_AWS_62",
+      "resource": "aws_s3_bucket.cloudtrail",
+      "rationale": "Bucket event notifications were deferred with alert routing; no notification destination is configured."
+    },
+    {
+      "check_id": "CKV2_AWS_62",
+      "resource": "aws_s3_bucket.evidence",
+      "rationale": "Bucket event notifications were deferred with alert routing; no notification destination is configured."
+    },
+    {
+      "check_id": "CKV2_AWS_62",
+      "resource": "aws_s3_bucket.uploads",
+      "rationale": "Bucket event notifications were deferred with alert routing; no notification destination is configured."
+    },
+    {
+      "check_id": "CKV2_AWS_10",
+      "resource": "aws_cloudtrail.audit",
+      "rationale": "CloudWatch Logs integration and monitoring alerts are deferred; the current trail delivers logs to S3."
+    },
+    {
+      "check_id": "CKV_AWS_76",
+      "resource": "aws_apigatewayv2_stage.default",
+      "rationale": "API access logging is deferred under GAP-08 pending a PHI-safe log format and retention plan."
+    },
+    {
+      "check_id": "CKV2_AWS_11",
+      "resource": "aws_vpc.main",
+      "rationale": "VPC Flow Logs are not implemented; network monitoring and retention remain a documented gap."
+    },
+    {
+      "check_id": "CKV_AWS_130",
+      "resource": "aws_subnet.public[0]",
+      "rationale": "The starter retains public subnets; automatic public-IP assignment is not used by the Lambda workload and remains a network-hardening follow-up."
+    },
+    {
+      "check_id": "CKV_AWS_130",
+      "resource": "aws_subnet.public[1]",
+      "rationale": "The starter retains public subnets; automatic public-IP assignment is not used by the Lambda workload and remains a network-hardening follow-up."
+    },
+    {
+      "check_id": "CKV2_AWS_12",
+      "resource": "aws_vpc.main",
+      "rationale": "The VPC default security group is not used by the Lambda, which has a dedicated group; explicitly restricting the default group remains a follow-up."
+    },
+    {
+      "check_id": "CKV_AWS_50",
+      "resource": "aws_lambda_function.intake",
+      "rationale": "X-Ray tracing is part of deferred GAP-06 work."
+    },
+    {
+      "check_id": "CKV_AWS_173",
+      "resource": "aws_lambda_function.intake",
+      "rationale": "The Lambda environment currently contains resource names, not secrets; customer-managed environment-variable encryption is not configured."
+    },
+    {
+      "check_id": "CKV_AWS_18",
+      "resource": "aws_s3_bucket.cloudtrail",
+      "rationale": "S3 server access logging is not configured; a separate logging destination and retention policy are deferred."
+    },
+    {
+      "check_id": "CKV_AWS_18",
+      "resource": "aws_s3_bucket.evidence",
+      "rationale": "S3 server access logging is not configured; a separate logging destination and retention policy are deferred."
+    },
+    {
+      "check_id": "CKV_AWS_18",
+      "resource": "aws_s3_bucket.uploads",
+      "rationale": "S3 server access logging is not configured; a separate logging destination and retention policy are deferred."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+checkov==3.4.20
+semgrep==1.190.0
